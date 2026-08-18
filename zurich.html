@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BER Airport Control Broadcast V2</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:transparent;
+    overflow:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+
+}
+
+
+/* ==========================
+   BER NEWS HEADER
+========================== */
+
+.headline-bar{
+
+    position:fixed;
+
+    left:0;
+    bottom:60px;
+
+    width:100%;
+    height:32px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:
+
+    linear-gradient(
+        to bottom,
+        #8A1323 0%,
+        #6C101C 50%,
+        #4E0C14 100%
+    );
+
+    color:#fff;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+    border-top:1px solid rgba(255,255,255,.75);
+
+    border-bottom:2px solid #111;
+
+    text-shadow:
+        0 1px 3px #000;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.35);
+
+}
+
+
+/* ==========================
+   HAUPT-TICKER LEISTE
+========================== */
+
+.ticker{
+
+    position:fixed;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:60px;
+
+    display:flex;
+
+    align-items:center;
+
+
+    background:
+
+    linear-gradient(
+        to bottom,
+        #1F3A8A,
+        #102B6D,
+        #071A44
+    );
+
+
+    border-top:3px solid rgba(255,255,255,.9);
+
+    border-bottom:3px solid rgba(255,255,255,.9);
+
+
+    box-shadow:
+
+    0 -8px 25px rgba(0,0,0,.65);
+
+
+    overflow:hidden;
+
+}
+
+
+/* dezente Lichtkante */
+
+.ticker::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:2px;
+
+
+    background:
+
+    rgba(255,255,255,.55);
+
+}
+
+
+/* ==========================
+   LIVE BOX
+========================== */
+
+.live{
+
+    width:95px;
+
+    height:100%;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    background:
+
+    linear-gradient(
+        to bottom,
+        #E11D2A,
+        #8C0E18
+    );
+
+
+    color:white;
+
+
+    font-size:23px;
+
+    font-weight:bold;
+
+
+    border-right:
+
+    2px solid rgba(255,255,255,.7);
+
+
+    animation:
+
+    livePulse 2s infinite;
+
+
+}
+
+
+
+@keyframes livePulse{
+
+    0%,100%{
+
+        opacity:1;
+
+    }
+
+
+    50%{
+
+        opacity:.75;
+
+    }
+
+}
+
+
+/* ==========================
+   UHR
+========================== */
+
+.clock{
+
+    width:135px;
+
+    height:100%;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    background:
+
+    linear-gradient(
+        to bottom,
+        #2A2A2A,
+        #121212
+    );
+
+
+    color:white;
+
+
+    font-size:28px;
+
+    font-weight:bold;
+
+
+    border-right:
+
+    2px solid rgba(255,255,255,.35);
+
+
+    text-shadow:
+
+    0 2px 4px black;
+
+}
+
+
+/* ==========================
+   NACHRICHTENBEREICH
+========================== */
+
+.messages{
+
+    position:relative;
+
+    flex:1;
+
+    height:100%;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    overflow:hidden;
+
+}
+
+
+.message{
+
+    position:absolute;
+
+    color:white;
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    white-space:nowrap;
+
+
+    text-shadow:
+
+        0 2px 6px rgba(0,0,0,.9);
+
+
+    opacity:0;
+
+
+    transform:
+
+        translateY(65px);
+
+
+    animation:
+
+        rollUp 190s infinite;
+
+}
+
+
+/* ==========================
+   NACHRICHTEN-TIMING
+========================== */
+
+.message:nth-child(1){
+
+    animation-delay:0s;
+
+}
+
+.message:nth-child(2){
+
+    animation-delay:9.5s;
+
+}
+
+.message:nth-child(3){
+
+    animation-delay:19s;
+
+}
+
+.message:nth-child(4){
+
+    animation-delay:28.5s;
+
+}
+
+.message:nth-child(5){
+
+    animation-delay:38s;
+
+}
+
+.message:nth-child(6){
+
+    animation-delay:47.5s;
+
+}
+
+.message:nth-child(7){
+
+    animation-delay:57s;
+
+}
+
+.message:nth-child(8){
+
+    animation-delay:66.5s;
+
+}
+
+.message:nth-child(9){
+
+    animation-delay:76s;
+
+}
+
+.message:nth-child(10){
+
+    animation-delay:85.5s;
+
+}
+
+.message:nth-child(11){
+
+    animation-delay:95s;
+
+}
+
+.message:nth-child(12){
+
+    animation-delay:104.5s;
+
+}
+
+.message:nth-child(13){
+
+    animation-delay:114s;
+
+}
+
+.message:nth-child(14){
+
+    animation-delay:123.5s;
+
+}
+
+.message:nth-child(15){
+
+    animation-delay:133s;
+
+}
+
+.message:nth-child(16){
+
+    animation-delay:142.5s;
+
+}
+
+.message:nth-child(17){
+
+    animation-delay:152s;
+
+}
+
+.message:nth-child(18){
+
+    animation-delay:161.5s;
+
+}
+
+.message:nth-child(19){
+
+    animation-delay:171s;
+
+}
+
+.message:nth-child(20){
+
+    animation-delay:180.5s;
+
+}
+
+
+/* ==========================
+   ROLL-UP EFFEKT
+========================== */
+
+@keyframes rollUp{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+
+            translateY(65px);
+
+    }
+
+
+    0.3%{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0);
+
+    }
+
+
+    4.4%{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0);
+
+    }
+
+
+    4.8%{
+
+        opacity:0;
+
+        transform:
+
+            translateY(-65px);
+
+    }
+
+
+    5%,100%{
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* ==========================
+   WETTERBOX
+========================== */
+
+.weather{
+
+    width:150px;
+
+    height:100%;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    background:
+
+    linear-gradient(
+        to bottom,
+        #2A2A2A,
+        #121212
+    );
+
+
+    color:white;
+
+
+    border-left:
+
+    2px solid rgba(255,255,255,.35);
+
+}
+
+
+.weather-main{
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+
+}
+
+
+.weather-info{
+
+    display:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- ==========================
+     BER NEWS HEADER
+========================== -->
+
+<div class="headline-bar">
+
+    BERLIN BRANDENBURG AIRPORT (EDDB/BER)
+
+</div>
+
+
+<!-- ==========================
+     HAUPT-TICKER
+========================== -->
+
+<div class="ticker">
+
+
+    <!-- LIVE -->
+
+    <div class="live">
+
+        LIVE
+
+    </div>
+
+
+    <!-- UHR -->
+
+    <div class="clock" id="clock">
+
+        00:00:00
+
+    </div>
+
+
+    <!-- NACHRICHTEN -->
+
+    <div class="messages">
+
+
+        <div class="message">
+
+            🔴 Willkommen am Flughafen Berlin Brandenburg
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Aktuelle Informationen vom BER Airport
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Heutige Flugbewegungen: 482
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 17.000 Flugbewegungen im Juli am BER
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 2.463.000 Passagiere im Juli am BER
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 A350-900 Turkish Airlines um 18:00 Uhr aus IST
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Wetter: 13 bis 20 Grad und bewölkt
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Pegasus mit 14 Flugbewegungen am BER
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Swiss/Helvetic mit 14 Flugbewegungen am BER
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Turkish Airlines heute mit 12 Flugbewegungen am BER
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Welcome to Berlin Airport
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Current information from BER Airport
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Today's movements: 482
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 17,000 movements at BER Airport in July
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 2,463,000 passengers at BER Airport in July
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 A350-900 Turkish Airlines at 6:00 pm from IST
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Weather: 13 to 20 degrees and cloudy
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Pegasus with 14 movements today
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Swiss/Helvetic with 14 movements today
+
+        </div>
+
+
+        <div class="message">
+
+            🔴 Turkish Airlines with 12 movements today
+
+        </div>
+
+
+    </div>
+
+
+    <!-- WETTER -->
+
+    <div class="weather">
+
+        <div class="weather-main" id="weather">
+
+            --°C
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* ==========================
+   BER UHRZEIT
+========================== */
+
+function updateClockBerlin(){
+
+    const clock = document.getElementById("clock");
+
+    if(!clock) return;
+
+
+    const now = new Date();
+
+
+    const time = now.toLocaleTimeString(
+
+        "de-DE",
+
+        {
+
+            timeZone:"Europe/Berlin",
+
+            hour12:false,
+
+            hour:"2-digit",
+
+            minute:"2-digit",
+
+            second:"2-digit"
+
+        }
+
+    );
+
+
+    clock.textContent = time;
+
+}
+
+
+updateClockBerlin();
+
+setInterval(updateClockBerlin,1000);
+
+
+
+/* ==========================
+   BER WETTER
+========================== */
+
+const API_KEY =
+"51249ff28f92227de126042a7b4222a7";
+
+
+async function updateWeather(){
+
+    const weatherBox =
+        document.getElementById("weather");
+
+
+    if(!weatherBox) return;
+
+
+    try{
+
+
+        const response = await fetch(
+
+            "https://api.openweathermap.org/data/2.5/weather?lat=52.3667&lon=13.5033&units=metric&lang=de&appid="
+
+            + API_KEY
+
+        );
+
+
+        const data =
+            await response.json();
+
+
+        const temp =
+            Math.round(data.main.temp);
+
+
+        weatherBox.innerHTML = `
+
+            <span
+                style="
+                    font-size:36px;
+                    vertical-align:middle;
+                "
+            >
+                ⛅
+            </span>
+
+            <span
+                style="
+                    margin-left:6px;
+                "
+            >
+                ${temp}°C
+            </span>
+
+        `;
+
+
+    }catch(error){
+
+
+        weatherBox.innerHTML = `
+
+            <span
+                style="
+                    font-size:36px;
+                    vertical-align:middle;
+                "
+            >
+                ⛅
+            </span>
+
+            <span
+                style="
+                    margin-left:6px;
+                "
+            >
+                --°C
+            </span>
+
+        `;
+
+    }
+
+}
+
+
+updateWeather();
+
+setInterval(updateWeather,600000);
+
+
+</script>
+
+
+</body>
+
+</html>
